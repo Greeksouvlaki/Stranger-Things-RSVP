@@ -1,0 +1,515 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   STRANGER THINGS CUSTOM FONTS
+   ======================================== */
+
+/* ITC Benguiat - The official Stranger Things font */
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdBoldCn.OTF') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdBoldCnIt.OTF') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdBookCn.OTF') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdBookCnIt.OTF') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdMediumCn.OTF') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat';
+  src: url('/fonts/ITCBenguiatStdMediumCnIt.OTF') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Digital LED font for countdown */
+@font-face {
+  font-family: 'Digital-7';
+  src: url('/fonts/digital-7.woff2') format('woff2'),
+       url('/fonts/digital-7.woff') format('woff'),
+       url('/fonts/digital-7.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'ITC Benguiat', Georgia, serif;
+  background-color: #0A0A0A;
+  color: #ffffff;
+  overflow-x: hidden;
+  cursor: none !important;
+}
+
+/* Hide default cursor on all elements */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* ========================================
+   CRT SCANLINES OVERLAY
+   ======================================== */
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(229, 9, 20, 0) 0%,
+    rgba(229, 9, 20, 0.02) 50%,
+    rgba(229, 9, 20, 0) 100%
+  );
+  animation: scanline 8s linear infinite;
+}
+
+/* ========================================
+   FILM GRAIN / NOISE OVERLAY
+   ======================================== */
+
+.noise {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: noise 0.5s steps(10) infinite;
+}
+
+/* ========================================
+   GLOWING TENDRILS
+   ======================================== */
+
+.tendril {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  filter: blur(40px);
+}
+
+.tendril-1 {
+  top: -10%;
+  left: -10%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(ellipse at center, rgba(229, 9, 20, 0.3) 0%, transparent 70%);
+  animation: tendril 10s ease-in-out infinite;
+}
+
+.tendril-2 {
+  bottom: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(ellipse at center, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+  animation: tendril 12s ease-in-out infinite reverse;
+}
+
+.tendril-3 {
+  top: 50%;
+  left: -15%;
+  width: 30%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(107, 91, 149, 0.2) 0%, transparent 70%);
+  animation: tendril 15s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+/* ========================================
+   STRANGER THINGS LOGO TEXT EFFECT
+   ======================================== */
+
+.stranger-title {
+  font-family: 'ITC Benguiat', 'Libre Baskerville', Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #E50914;
+  text-shadow: 
+    0 0 10px #E50914,
+    0 0 20px #E50914,
+    0 0 30px #E50914,
+    0 0 40px #8B0000,
+    2px 2px 2px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.stranger-title::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  -webkit-text-stroke: 1px #FF1744;
+  opacity: 0.5;
+}
+
+/* ========================================
+   NEON GLOW BUTTON
+   ======================================== */
+
+.neon-button {
+  position: relative;
+  padding: 15px 50px;
+  font-family: 'ITC Benguiat', Georgia, serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #E50914;
+  background: transparent;
+  border: 2px solid #E50914;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.neon-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(229, 9, 20, 0.4),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.neon-button:hover::before {
+  left: 100%;
+}
+
+.neon-button:hover {
+  background: rgba(229, 9, 20, 0.1);
+  box-shadow: 
+    0 0 20px #E50914,
+    0 0 40px #E50914,
+    0 0 60px #E50914,
+    inset 0 0 20px rgba(229, 9, 20, 0.3);
+}
+
+/* ========================================
+   RETRO INPUT FIELDS
+   ======================================== */
+
+.retro-input {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #4A0000;
+  padding: 12px 15px;
+  font-family: 'ITC Benguiat', Georgia, serif;
+  color: #E50914;
+  transition: all 0.3s ease;
+}
+
+.retro-input:focus {
+  outline: none;
+  border-color: #E50914;
+  box-shadow: 
+    0 0 10px rgba(229, 9, 20, 0.5),
+    inset 0 0 10px rgba(229, 9, 20, 0.1);
+}
+
+.retro-input::placeholder {
+  color: rgba(229, 9, 20, 0.4);
+}
+
+/* ========================================
+   HAWKINS LAB DOCUMENT STYLE
+   ======================================== */
+
+.hawkins-document {
+  background: linear-gradient(
+    135deg,
+    #D4C5A9 0%,
+    #C4B599 50%,
+    #B4A589 100%
+  );
+  position: relative;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 50px rgba(0, 0, 0, 0.1);
+}
+
+.hawkins-document::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* ========================================
+   POLAROID PHOTO EFFECT
+   ======================================== */
+
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 40px 10px;
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(229, 9, 20, 0.3);
+  z-index: 10;
+}
+
+/* ========================================
+   DIGITAL COUNTDOWN NUMBERS
+   ======================================== */
+
+.digital-number {
+  font-family: 'ITC Benguiat', Georgia, serif;
+  font-weight: bold;
+  color: #E50914;
+  text-shadow: 
+    0 0 10px #E50914,
+    0 0 20px #E50914,
+    0 0 30px rgba(229, 9, 20, 0.5);
+  background: linear-gradient(180deg, #1a0000 0%, #0a0000 100%);
+  padding: 10px 15px;
+  border: 1px solid #4A0000;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(229, 9, 20, 0.3);
+}
+
+/* ========================================
+   MAP PIN PULSE
+   ======================================== */
+
+.map-pin {
+  position: relative;
+}
+
+.map-pin::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #E50914;
+  border-radius: 50%;
+  animation: pulseGlow 2s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0.3;
+  }
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #E50914 0%, #8B0000 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF1744 0%, #E50914 100%);
+}
+
+/* ========================================
+   GLITCH TEXT EFFECT
+   ======================================== */
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: #00ffff;
+  animation: glitch-1 2s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch::after {
+  color: #ff00ff;
+  animation: glitch-2 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(-2px, 2px); }
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+
+@media (max-width: 768px) {
+  .stranger-title {
+    letter-spacing: 0.15em;
+  }
+  
+  .neon-button {
+    padding: 12px 30px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ========================================
+   SCREEN SHAKE ANIMATION
+   ======================================== */
+
+.screen-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ========================================
+   VHS TRACKING EFFECT
+   ======================================== */
+
+.vhs-effect {
+  position: relative;
+}
+
+.vhs-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
